@@ -1,0 +1,915 @@
+/* ===== SEVEN: Word Problems Tool Styles ===== */
+
+.seven-main-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    overflow-y: auto;
+    animation: sevenFadeIn 0.3s ease-out;
+}
+
+.seven-main-modal.active {
+    display: flex;
+}
+
+@keyframes sevenFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.seven-container {
+    background: linear-gradient(135deg, #FFE5EC 0%, #FFF0F5 25%, #E6F3FF 50%, #F0E6FF 75%, #FFE5EC 100%);
+    border-radius: 35px;
+    padding: 45px;
+    max-width: 95%;
+    width: 1400px;
+    max-height: 95vh;
+    overflow-y: auto;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    animation: sevenSlideUp 0.5s ease-out;
+    position: relative;
+    border: 6px solid rgba(255, 255, 255, 0.4);
+}
+
+@keyframes sevenSlideUp {
+    from {
+        transform: translateY(50px) scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.seven-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 65px;
+    height: 65px;
+    font-size: 2.2rem;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    font-weight: bold;
+}
+
+.seven-close-btn:hover {
+    transform: scale(1.15) rotate(90deg);
+    box-shadow: 0 15px 40px rgba(255, 107, 107, 0.7);
+}
+
+.seven-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.seven-title {
+    font-size: clamp(2.8rem, 7vw, 4.5rem);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: 2px;
+}
+
+.seven-subtitle {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    color: #2d3436;
+    opacity: 0.95;
+    font-weight: 600;
+}
+
+/* Navigation Tabs */
+.seven-nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.seven-tab-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 18px 35px;
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    border: 4px solid transparent;
+}
+
+.seven-tab-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.seven-tab-btn.active {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    color: #2d3436;
+    border-color: #f39c12;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.6);
+    transform: scale(1.05);
+}
+
+/* Content Sections */
+.seven-content-section {
+    display: none;
+    animation: sevenContentSlide 0.5s ease-out;
+}
+
+.seven-content-section.active {
+    display: block;
+}
+
+@keyframes sevenContentSlide {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Learn Section */
+.seven-learn-card {
+    background: white;
+    border-radius: 30px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    border: 4px solid rgba(102, 126, 234, 0.3);
+}
+
+.seven-section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: #4834d4;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.seven-definition-box {
+    background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+    padding: 30px;
+    border-radius: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.seven-definition-text {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: #2d3436;
+    text-align: center;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.seven-steps-container {
+    background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+    padding: 30px;
+    border-radius: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.seven-step-item {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.seven-step-number {
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    color: #667eea;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.seven-step-text {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: #2d3436;
+    line-height: 1.6;
+}
+
+.seven-example-container {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.seven-example-title {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    color: #2d3436;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.seven-problem-text {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+    color: #2d3436;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    font-weight: 500;
+}
+
+.seven-solution-steps {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.seven-solution-step {
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 5px solid #667eea;
+    background: linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, transparent 100%);
+}
+
+.seven-solution-step-label {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: #667eea;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.seven-solution-step-text {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: #2d3436;
+    line-height: 1.6;
+}
+
+.seven-calculation-box {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.seven-calculation-text {
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    color: white;
+    font-weight: bold;
+}
+
+.seven-final-answer {
+    background: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%);
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.seven-final-answer-text {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    color: white;
+    font-weight: bold;
+}
+
+/* Practice Section */
+.seven-practice-container {
+    background: white;
+    border-radius: 30px;
+    padding: 35px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.seven-category-selector {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.seven-category-btn {
+    background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+    color: #2d3436;
+    border: 3px solid transparent;
+    padding: 15px 30px;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.seven-category-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.seven-category-btn.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: #4834d4;
+    transform: scale(1.05);
+}
+
+.seven-practice-question-card {
+    background: linear-gradient(135deg, #fff5f5 0%, #f0f4ff 100%);
+    padding: 30px;
+    border-radius: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border: 3px solid rgba(102, 126, 234, 0.3);
+}
+
+.seven-practice-question-number {
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    color: #667eea;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.seven-practice-problem-text {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    color: #2d3436;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.seven-practice-input-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.seven-practice-input-label {
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    color: #2d3436;
+    font-weight: bold;
+}
+
+.seven-practice-answer-input {
+    width: 120px;
+    padding: 15px;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    text-align: center;
+    border: 4px solid #667eea;
+    border-radius: 20px;
+    font-weight: bold;
+    background: white;
+}
+
+.seven-practice-answer-input:focus {
+    outline: none;
+    border-color: #4834d4;
+    box-shadow: 0 0 20px rgba(72, 52, 212, 0.4);
+}
+
+.seven-practice-check-btn {
+    background: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.seven-practice-check-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.seven-practice-check-btn:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+}
+
+.seven-practice-feedback {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 20px;
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    font-weight: bold;
+    text-align: center;
+    display: none;
+}
+
+.seven-practice-feedback.correct {
+    background: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%);
+    color: white;
+    display: block;
+    animation: sevenPulse 0.6s;
+}
+
+.seven-practice-feedback.wrong {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+    display: block;
+    animation: sevenShake 0.5s;
+}
+
+@keyframes sevenPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes sevenShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.seven-practice-explanation {
+    background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 20px;
+    display: none;
+}
+
+.seven-practice-explanation.show {
+    display: block;
+    animation: sevenSlideDown 0.5s ease-out;
+}
+
+@keyframes sevenSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.seven-practice-explanation-title {
+    font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+    color: #2d3436;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.seven-practice-next-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    display: none;
+}
+
+.seven-practice-next-btn.show {
+    display: inline-block;
+}
+
+.seven-practice-next-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Quiz Section */
+.seven-quiz-container {
+    background: white;
+    border-radius: 30px;
+    padding: 35px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.seven-quiz-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 25px;
+    border-radius: 25px;
+    margin-bottom: 30px;
+    color: white;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.seven-quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.seven-quiz-question-counter {
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-weight: bold;
+}
+
+.seven-quiz-score-display {
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-weight: bold;
+}
+
+.seven-quiz-hint-btn {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    color: #2d3436;
+    border: none;
+    padding: 12px 25px;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.seven-quiz-hint-btn:hover:not(:disabled) {
+    transform: scale(1.08);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+}
+
+.seven-quiz-hint-btn:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.seven-quiz-question-card {
+    background: linear-gradient(135deg, #fff5f5 0%, #f0f4ff 100%);
+    padding: 35px;
+    border-radius: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    border: 3px solid rgba(102, 126, 234, 0.3);
+}
+
+.seven-quiz-problem-text {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    color: #2d3436;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    font-weight: 500;
+}
+
+.seven-quiz-options-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.seven-quiz-option-btn {
+    background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+    color: #2d3436;
+    border: 4px solid transparent;
+    padding: 25px;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.seven-quiz-option-btn:hover:not(:disabled) {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.seven-quiz-option-btn:disabled {
+    cursor: not-allowed;
+}
+
+.seven-quiz-option-btn.correct {
+    background: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%);
+    color: white;
+    border-color: white;
+    animation: sevenCorrectPulse 0.6s;
+}
+
+.seven-quiz-option-btn.wrong {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+    border-color: white;
+    animation: sevenShake 0.5s;
+}
+
+.seven-quiz-option-btn.hidden {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+@keyframes sevenCorrectPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.seven-quiz-explanation-box {
+    background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+    padding: 30px;
+    border-radius: 25px;
+    margin-top: 25px;
+    display: none;
+}
+
+.seven-quiz-explanation-box.show {
+    display: block;
+    animation: sevenSlideDown 0.5s ease-out;
+}
+
+.seven-quiz-explanation-title {
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    color: #2d3436;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Result Card */
+.seven-result-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10001;
+    animation: sevenFadeIn 0.3s;
+}
+
+.seven-result-overlay.active {
+    display: flex;
+}
+
+.seven-result-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 50%, #fff5f5 100%);
+    border-radius: 40px;
+    padding: 50px;
+    max-width: 90%;
+    width: 700px;
+    text-align: center;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+    animation: sevenResultPop 0.7s ease-out;
+    border: 6px solid #667eea;
+    position: relative;
+}
+
+@keyframes sevenResultPop {
+    0% {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.1) rotate(10deg);
+    }
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+.seven-result-title {
+    font-size: clamp(2.8rem, 6vw, 4rem);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.seven-stars-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.seven-star {
+    font-size: clamp(4rem, 8vw, 6rem);
+    color: #ddd;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+    transition: all 0.3s;
+}
+
+.seven-star.filled {
+    color: #ffd700;
+    animation: sevenStarPop 0.6s ease-out;
+}
+
+@keyframes sevenStarPop {
+    0% { transform: scale(0) rotate(0deg); }
+    50% { transform: scale(1.3) rotate(180deg); }
+    100% { transform: scale(1) rotate(360deg); }
+}
+
+.seven-result-stats {
+    margin: 35px 0;
+}
+
+.seven-stat-item {
+    background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 25px;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-weight: 600;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    color: #2d3436;
+}
+
+.seven-encouragement-box {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    padding: 25px;
+    border-radius: 25px;
+    margin: 30px 0;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.seven-encouragement-text {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: #2d3436;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.seven-play-again-btn {
+    background: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%);
+    color: white;
+    border: none;
+    padding: 20px 55px;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    border-radius: 35px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(76, 175, 80, 0.5);
+}
+
+.seven-play-again-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(76, 175, 80, 0.7);
+}
+
+/* Confetti */
+.seven-confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10002;
+    display: none;
+}
+
+.seven-confetti-container.active {
+    display: block;
+}
+
+.seven-confetti {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    animation: sevenConfettiFall 3s linear forwards;
+}
+
+@keyframes sevenConfettiFall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .seven-container {
+        padding: 35px;
+        width: 96%;
+    }
+
+    .seven-quiz-options-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .seven-container {
+        padding: 28px;
+        width: 98%;
+    }
+
+    .seven-nav-tabs {
+        gap: 12px;
+    }
+
+    .seven-tab-btn {
+        padding: 14px 25px;
+    }
+
+    .seven-quiz-options-container {
+        grid-template-columns: 1fr;
+    }
+
+    .seven-result-card {
+        padding: 35px;
+        width: 95%;
+    }
+}
+
+@media (max-width: 480px) {
+    .seven-container {
+        padding: 20px;
+    }
+
+    .seven-close-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 1.8rem;
+    }
+
+    .seven-nav-tabs {
+        gap: 10px;
+    }
+
+    .seven-tab-btn {
+        padding: 12px 20px;
+    }
+
+    .seven-practice-answer-input {
+        width: 100px;
+    }
+
+    .seven-result-card {
+        padding: 25px;
+    }
+}
+
+/* Custom Scrollbar */
+.seven-container::-webkit-scrollbar {
+    width: 12px;
+}
+
+.seven-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+}
+
+.seven-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+}
+
+.seven-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}

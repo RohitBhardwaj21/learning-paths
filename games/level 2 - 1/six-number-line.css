@@ -1,0 +1,1109 @@
+/* ===== SIX: Number Line Learning Tool Styles ===== */
+
+.six-main-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    overflow-y: auto;
+    animation: sixFadeIn 0.3s ease-out;
+}
+
+.six-main-modal.active {
+    display: flex;
+}
+
+@keyframes sixFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.six-container {
+    background: linear-gradient(135deg, #FFE5EC 0%, #FFF0F5 30%, #E8F5E9 60%, #E3F2FD 100%);
+    border-radius: 35px;
+    padding: 45px;
+    max-width: 98%;
+    width: 1400px;
+    max-height: 95vh;
+    overflow-y: auto;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+    animation: sixSlideUp 0.5s ease-out;
+    position: relative;
+    border: 6px solid rgba(255, 255, 255, 0.4);
+}
+
+@keyframes sixSlideUp {
+    from {
+        transform: translateY(60px) scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.six-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #FF6B6B 0%, #EE5A6F 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 65px;
+    height: 65px;
+    font-size: 2.2rem;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    font-weight: bold;
+}
+
+.six-close-btn:hover {
+    transform: scale(1.2) rotate(90deg);
+    box-shadow: 0 15px 40px rgba(255, 107, 107, 0.7);
+}
+
+/* Header */
+.six-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.six-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: #FF6B9D;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
+    letter-spacing: 2px;
+}
+
+.six-subtitle {
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    color: #2D3436;
+    opacity: 0.95;
+}
+
+/* Navigation Tabs */
+.six-nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.six-tab-btn {
+    background: linear-gradient(135deg, #A8E6CF 0%, #DCEDC1 100%);
+    color: #2D3436;
+    border: none;
+    padding: 18px 35px;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    border: 4px solid transparent;
+}
+
+.six-tab-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.six-tab-btn.active {
+    background: linear-gradient(135deg, #FFD93D 0%, #FFED4E 100%);
+    color: #2D3436;
+    border-color: #F39C12;
+    box-shadow: 0 10px 30px rgba(255, 217, 61, 0.6);
+    transform: translateY(-2px);
+}
+
+/* Content Sections */
+.six-content-section {
+    display: none;
+    animation: sixContentSlide 0.5s ease-out;
+}
+
+.six-content-section.active {
+    display: block;
+}
+
+@keyframes sixContentSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.six-learn-card {
+    background: white;
+    border-radius: 30px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.six-section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: #4834D4;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+/* Info Box */
+.six-info-box {
+    background: linear-gradient(135deg, #FFF9E6 0%, #FFF4CC 100%);
+    border-left: 6px solid #F39C12;
+    padding: 25px;
+    border-radius: 20px;
+    margin: 25px 0;
+}
+
+.six-info-text {
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    color: #2D3436;
+    font-weight: 600;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Number Line Container */
+.six-number-line-container {
+    margin: 35px 0;
+    padding: 30px;
+    background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);
+    border-radius: 25px;
+    overflow-x: auto;
+}
+
+.six-number-line-container.small {
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.six-number-line {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 150px;
+}
+
+.six-number-line.interactive {
+    gap: 0;
+}
+
+/* Arrows */
+.six-arrow-left,
+.six-arrow-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.six-arrow-label {
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-weight: bold;
+    color: #E74C3C;
+}
+
+.six-arrow-right .six-arrow-label {
+    color: #3498DB;
+}
+
+.six-arrow-line {
+    width: 60px;
+    height: 4px;
+    background: #E74C3C;
+    position: relative;
+}
+
+.six-arrow-right .six-arrow-line {
+    background: #3498DB;
+}
+
+.six-arrow-line::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 12px solid #E74C3C;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+}
+
+.six-arrow-left .six-arrow-line::after {
+    left: 0;
+    right: auto;
+    border-left: none;
+    border-right: 12px solid #E74C3C;
+}
+
+.six-arrow-right .six-arrow-line::after {
+    border-left-color: #3498DB;
+}
+
+/* Line Wrapper */
+.six-line-wrapper {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 5px;
+    position: relative;
+    padding: 50px 10px 20px;
+}
+
+.six-line-wrapper.small {
+    gap: 3px;
+    padding: 30px 5px 15px;
+}
+
+.six-line-wrapper::before {
+    content: '';
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #E74C3C 0%, #E74C3C 47%, #95A5A6 49%, #95A5A6 51%, #3498DB 53%, #3498DB 100%);
+}
+
+/* Number Points */
+.six-number-point {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.six-number-point.clickable {
+    cursor: pointer;
+}
+
+.six-number-point.clickable:hover {
+    transform: translateY(-5px);
+}
+
+.six-tick {
+    width: 3px;
+    height: 25px;
+    background: #2D3436;
+    margin-bottom: 8px;
+}
+
+.six-number-point.zero .six-tick {
+    height: 35px;
+    background: #95A5A6;
+    width: 5px;
+}
+
+.six-number-value {
+    font-size: clamp(0.9rem, 1.8vw, 1.3rem);
+    font-weight: bold;
+    color: #2D3436;
+    padding: 5px 8px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.six-number-point.negative .six-number-value {
+    background: rgba(231, 76, 60, 0.2);
+    color: #E74C3C;
+}
+
+.six-number-point.positive .six-number-value {
+    background: rgba(52, 152, 219, 0.2);
+    color: #3498DB;
+}
+
+.six-number-point.zero .six-number-value {
+    background: rgba(149, 165, 166, 0.3);
+    color: #2C3E50;
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
+}
+
+/* Marked Numbers */
+.six-number-point.marked {
+    background: rgba(255, 215, 0, 0.3);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.six-marker {
+    position: absolute;
+    top: -40px;
+    font-size: 2rem;
+    color: #FFD700;
+    animation: sixMarkerBounce 0.6s ease-out;
+}
+
+@keyframes sixMarkerBounce {
+    0% {
+        transform: scale(0) translateY(20px);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.3) translateY(-5px);
+    }
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.six-marker-label {
+    position: absolute;
+    top: -80px;
+    background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 15px;
+    font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+    font-weight: bold;
+    white-space: nowrap;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    animation: sixLabelPop 0.5s ease-out;
+}
+
+@keyframes sixLabelPop {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Number Labels */
+.six-number-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.six-label-negative,
+.six-label-positive,
+.six-label-continues {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: bold;
+    padding: 12px 20px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.six-label-negative {
+    background: rgba(231, 76, 60, 0.2);
+    color: #E74C3C;
+    flex: 1;
+}
+
+.six-label-positive {
+    background: rgba(52, 152, 219, 0.2);
+    color: #3498DB;
+    flex: 1;
+}
+
+.six-label-continues {
+    background: rgba(149, 165, 166, 0.2);
+    color: #2C3E50;
+    flex: 2;
+}
+
+/* Comparison Rules */
+.six-comparison-rules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.six-rule-section {
+    background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+    padding: 25px;
+    border-radius: 20px;
+    border: 3px solid #66BB6A;
+}
+
+.six-rule-section h3 {
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    color: #2E7D32;
+    margin-bottom: 20px;
+}
+
+.six-examples {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.six-example-item {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 600;
+    color: #2D3436;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Interactive Controls */
+.six-interactive-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.six-control-btn {
+    background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.six-control-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.six-zoom-info {
+    text-align: center;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: bold;
+    color: #4834D4;
+    margin-bottom: 20px;
+    padding: 12px;
+    background: rgba(72, 52, 212, 0.1);
+    border-radius: 15px;
+}
+
+/* Story Box */
+.six-story-box {
+    background: linear-gradient(135deg, #FFF9E6 0%, #FFEAA7 100%);
+    padding: 25px;
+    border-radius: 20px;
+    margin: 20px 0;
+    border: 3px solid #FDCB6E;
+}
+
+.six-story-item {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    margin: 15px 0;
+    color: #2D3436;
+    line-height: 1.6;
+}
+
+.six-person {
+    font-weight: bold;
+    color: #6C5CE7;
+}
+
+.six-money {
+    font-weight: bold;
+    color: #00B894;
+}
+
+/* Solution Box */
+.six-solution-box {
+    background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+    padding: 30px;
+    border-radius: 20px;
+    margin: 25px 0;
+    border: 3px solid #66BB6A;
+}
+
+.six-person-values {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.six-value-item {
+    padding: 15px 25px;
+    border-radius: 15px;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.six-value-item.negative {
+    background: linear-gradient(135deg, #FF6B6B 0%, #EE5A6F 100%);
+    color: white;
+}
+
+.six-value-item.positive {
+    background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);
+    color: white;
+}
+
+/* Conclusion Box */
+.six-conclusion-box {
+    background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 25px;
+    border: 3px solid #42A5F5;
+}
+
+.six-conclusion-box h3 {
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    color: #1976D2;
+    margin-bottom: 20px;
+}
+
+.six-conclusion-item {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    margin: 12px 0;
+    color: #2D3436;
+    font-weight: 600;
+    padding: 12px;
+    background: white;
+    border-radius: 10px;
+}
+
+/* Operation Sections */
+.six-operation-section {
+    background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+    padding: 30px;
+    border-radius: 20px;
+    margin: 25px 0;
+    border: 3px solid #FFB74D;
+}
+
+.six-operation-section h3 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: #F57C00;
+    margin-bottom: 20px;
+}
+
+.six-operation-example p {
+    font-size: clamp(1.2rem, 2vw, 1.5rem);
+    font-weight: bold;
+    color: #2D3436;
+    margin: 15px 0;
+}
+
+.six-result {
+    text-align: center;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    font-weight: bold;
+    color: #00B894;
+}
+
+.six-number-point.start-point,
+.six-number-point.end-point {
+    transform: scale(1.2);
+}
+
+.six-number-point.path .six-number-value {
+    background: rgba(255, 193, 7, 0.5);
+}
+
+.six-operation-marker {
+    position: absolute;
+    top: -50px;
+    background: #FF6B9D;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 12px;
+    font-size: clamp(0.8rem, 1.5vw, 1rem);
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Absolute Value Section */
+.six-absolute-section {
+    background: linear-gradient(135deg, #F3E5F5 0%, #E1BEE7 100%);
+    padding: 30px;
+    border-radius: 20px;
+    margin: 25px 0;
+    border: 3px solid #BA68C8;
+}
+
+.six-absolute-section h3 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: #8E24AA;
+    margin-bottom: 20px;
+}
+
+.six-absolute-examples {
+    margin-top: 20px;
+}
+
+.six-absolute-item {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 15px 0;
+}
+
+.six-absolute-item p {
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    margin: 10px 0;
+    text-align: center;
+    color: #2D3436;
+}
+
+.six-number-point.highlighted .six-number-value {
+    background: #BA68C8;
+    color: white;
+    transform: scale(1.2);
+}
+
+/* Quiz Section */
+.six-quiz-header {
+    background: white;
+    border-radius: 25px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.six-quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.six-question-counter,
+.six-score-display {
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    font-weight: bold;
+}
+
+.six-question-counter {
+    color: #6C5CE7;
+}
+
+.six-score-display {
+    color: #00B894;
+}
+
+.six-hint-btn {
+    background: linear-gradient(135deg, #FFD93D 0%, #FFED4E 100%);
+    color: #2D3436;
+    border: none;
+    padding: 12px 25px;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.six-hint-btn:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 217, 61, 0.4);
+}
+
+.six-hint-btn:disabled {
+    background: #BDC3C7;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.six-quiz-question {
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.six-question-text {
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    color: #2D3436;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.six-quiz-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Always 2 columns */
+    gap: 20px;
+    margin-top: 25px;
+}
+.six-number-line-container-quiz {
+    margin: 0;
+    padding: 15px;
+    background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);
+    border-radius: 15px;
+    overflow: visible; /* Changed from auto to visible */
+}
+.six-number-line-container-quiz .six-line-wrapper {
+    gap: 2px;
+    padding: 30px 5px 15px;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+}
+.six-number-line-container-quiz .six-number-value {
+    font-size: 0.8rem;
+    padding: 3px 5px;
+}
+.six-number-line-container-quiz .six-tick {
+    height: 15px;
+    width: 2px;
+}
+.six-number-line-container-quiz .six-marker-label {
+    font-size: 0.7rem;
+    padding: 5px 10px;
+    top: -60px;
+}
+.six-quiz-option {
+    background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);
+    border: 4px solid transparent;
+    border-radius: 20px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.six-quiz-option:hover:not(.correct):not(.wrong) {
+    transform: translateY(-5px);
+    border-color: #6C5CE7;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.six-quiz-option.correct {
+    background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
+    border-color: #2E7D32;
+    animation: sixCorrectPulse 0.6s;
+    pointer-events: none;
+}
+
+.six-quiz-option.wrong {
+    background: linear-gradient(135deg, #FF6B6B 0%, #EE5A6F 100%);
+    border-color: #C0392B;
+    animation: sixShake 0.5s;
+    pointer-events: none;
+}
+
+.six-quiz-option.hidden {
+    opacity: 0.3;
+    pointer-events: none;
+    transform: scale(0.95);
+}
+
+@keyframes sixCorrectPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes sixShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* Result Overlay */
+.six-result-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10001;
+    animation: sixFadeIn 0.3s;
+}
+
+.six-result-overlay.active {
+    display: flex;
+}
+
+.six-result-card {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F0F4FF 100%);
+    border-radius: 40px;
+    padding: 50px;
+    max-width: 90%;
+    width: 650px;
+    text-align: center;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+    animation: sixResultPop 0.7s ease-out;
+    border: 6px solid #667EEA;
+    position: relative;
+}
+
+@keyframes sixResultPop {
+    0% {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1) rotate(10deg);
+    }
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+.six-result-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: #6C5CE7;
+    margin-bottom: 30px;
+    font-weight: bold;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.six-stars-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.six-star {
+    font-size: clamp(4rem, 8vw, 6rem);
+    color: #DDD;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.2));
+    transition: all 0.3s;
+}
+
+.six-star.filled {
+    color: #FFD700;
+}
+
+@keyframes sixStarPop {
+    0% { transform: scale(0) rotate(0deg); }
+    50% { transform: scale(1.5) rotate(180deg); }
+    100% { transform: scale(1) rotate(360deg); }
+}
+
+.six-result-stats {
+    margin: 35px 0;
+}
+
+.six-stat-item {
+    background: linear-gradient(135deg, #F0F0F0, #E8E8E8);
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 20px;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-weight: 700;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.six-encouragement {
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+    color: #2D3436;
+    font-weight: bold;
+    margin: 30px 0;
+    padding: 25px;
+    background: linear-gradient(135deg, #FFD93D 0%, #FFED4E 100%);
+    border-radius: 25px;
+    line-height: 1.5;
+}
+
+.six-play-again-btn {
+    background: linear-gradient(135deg, #4CAF50 0%, #8BC34A 100%);
+    color: white;
+    border: none;
+    padding: 20px 55px;
+    font-size: clamp(1.3rem, 2.5vw, 2rem);
+    border-radius: 35px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(76, 175, 80, 0.4);
+}
+
+.six-play-again-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(76, 175, 80, 0.6);
+}
+
+/* Confetti */
+.six-confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10002;
+    display: none;
+}
+
+.six-confetti-container.active {
+    display: block;
+}
+
+.six-confetti {
+    position: absolute;
+    animation: sixConfettiFall 4s linear forwards;
+    border-radius: 50%;
+}
+
+@keyframes sixConfettiFall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Custom Scrollbar */
+.six-container::-webkit-scrollbar {
+    width: 12px;
+}
+
+.six-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+.six-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+    border-radius: 10px;
+}
+
+.six-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #764BA2 0%, #667EEA 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .six-line-wrapper {
+        gap: 3px;
+    }
+    
+    .six-number-value {
+        font-size: 1rem;
+        padding: 4px 6px;
+    }
+}
+
+@media (max-width: 768px) {
+    .six-container {
+        padding: 25px;
+        width: 98%;
+    }
+
+    .six-nav-tabs {
+        gap: 10px;
+    }
+
+    .six-tab-btn {
+        padding: 14px 25px;
+    }
+
+    .six-number-line-container {
+        padding: 20px;
+        overflow-x: scroll;
+    }
+
+    .six-line-wrapper {
+        gap: 2px;
+        min-width: 800px;
+    }
+
+    .six-comparison-rules {
+        grid-template-columns: 1fr;
+    }
+
+    .six-quiz-options {
+        grid-template-columns: 1fr;
+    }
+
+    .six-result-card {
+        padding: 35px;
+        width: 95%;
+    }
+}
+
+@media (max-width: 480px) {
+    .six-container {
+        padding: 20px;
+    }
+
+    .six-header {
+        margin-bottom: 25px;
+    }
+
+    .six-learn-card {
+        padding: 25px;
+    }
+
+    .six-tab-btn {
+        padding: 12px 20px;
+    }
+
+    .six-interactive-controls {
+        gap: 10px;
+    }
+
+    .six-control-btn {
+        padding: 12px 20px;
+    }
+
+    .six-result-card {
+        padding: 25px;
+    }
+}
+
+/* Tablet Landscape */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+    .six-container {
+        max-height: 90vh;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .six-close-btn,
+    .six-nav-tabs,
+    .six-interactive-controls,
+    .six-hint-btn,
+    .six-play-again-btn {
+        display: none;
+    }
+}

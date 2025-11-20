@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Learning Path - Learn & Play!</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- Animated Stars Background -->
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="emoji"></div>
+            <h1>Science Learning Path</h1>
+            <p style="color: #1e1e1e; font-size: clamp(1rem, 2vw, 1.5rem); text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                Learn, Play & Have Fun!
+            </p>
+        </div>
+
+        <!-- Total Score Card -->
+        <div class="total-score-card">
+            <h3>
+               
+                Total Score
+              
+            </h3>
+            <div class="total-score-display" id="totalScore">0 / 600</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="totalProgress" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Learning Path - Horizontal Carousel -->
+        <!-- <div class="learning-path"> -->
+            <!-- Previous Button
+            <button class="nav-button prev" id="prevBtn" onclick="previousLevel()">❮</button> -->
+
+            <!-- Levels Container -->
+            <div id="levelsContainer"></div>
+
+            <!-- Next Button -->
+            <!-- <button class="nav-button next" id="nextBtn" onclick="nextLevel()">❯</button> -->
+
+            <!-- Level Indicators -->
+            <!-- <div class="level-indicators" id="levelIndicators"></div> -->
+        <!-- </div> -->
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

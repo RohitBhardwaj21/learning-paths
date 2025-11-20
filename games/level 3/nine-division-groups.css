@@ -1,0 +1,925 @@
+/* ===== NINE: Division Groups Tool Styles ===== */
+
+.nine-main-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    overflow-y: auto;
+    animation: nineFadeIn 0.3s ease-out;
+}
+
+.nine-main-modal.active {
+    display: flex;
+}
+
+@keyframes nineFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.nine-container {
+    background: linear-gradient(135deg, #FFD93D 0%, #6BCF7F 50%, #4D96FF 100%);
+    border-radius: 35px;
+    padding: 45px;
+    max-width: 95%;
+    width: 1300px;
+    max-height: 95vh;
+    overflow-y: auto;
+    box-shadow: 0 35px 90px rgba(0, 0, 0, 0.7);
+    animation: nineSlideUp 0.6s ease-out;
+    position: relative;
+    border: 6px solid rgba(255, 255, 255, 0.4);
+}
+
+@keyframes nineSlideUp {
+    from {
+        transform: translateY(60px) scale(0.85);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.nine-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 65px;
+    height: 65px;
+    font-size: 2.2rem;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    font-weight: bold;
+}
+
+.nine-close-btn:hover {
+    transform: scale(1.2) rotate(90deg);
+    box-shadow: 0 15px 40px rgba(255, 107, 107, 0.7);
+}
+
+.nine-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.nine-title {
+    font-size: clamp(2.8rem, 7vw, 4.5rem);
+    color: #ffffff;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+    letter-spacing: 3px;
+}
+
+.nine-subtitle {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    color: #2d3436;
+    font-weight: 600;
+}
+
+/* Navigation Tabs */
+.nine-nav-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.nine-tab-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 18px 35px;
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    border: 4px solid transparent;
+}
+
+.nine-tab-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.nine-tab-btn.active {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    color: #2d3436;
+    border-color: #f39c12;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.6);
+}
+
+/* Content Sections */
+.nine-content-section {
+    display: none;
+    animation: nineContentSlide 0.5s ease-out;
+}
+
+.nine-content-section.active {
+    display: block;
+}
+
+@keyframes nineContentSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Learn Section */
+.nine-learn-card {
+    background: white;
+    border-radius: 30px;
+    padding: 35px;
+    margin-bottom: 35px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.nine-definition-box {
+    background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+    padding: 25px;
+    border-radius: 25px;
+    margin-bottom: 30px;
+    border: 4px solid #00b894;
+}
+
+.nine-definition-title {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: #00b894;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.nine-definition-text {
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    color: #2d3436;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* Example Sections */
+.nine-example-box {
+    background: linear-gradient(135deg, #FFE5B4 0%, #FFD1DC 100%);
+    padding: 30px;
+    border-radius: 25px;
+    margin: 25px 0;
+    border: 4px solid #ff6ec7;
+}
+
+.nine-example-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    color: #e84393;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.nine-example-content {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+.nine-calculation {
+    text-align: center;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: #2d3436;
+    font-weight: bold;
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(255, 215, 0, 0.2);
+    border-radius: 15px;
+}
+
+.nine-visual-groups {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.nine-group-box {
+    background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+    border: 4px solid #00b894;
+    border-radius: 20px;
+    padding: 20px;
+    min-width: 150px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.nine-group-label {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    color: #00b894;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.nine-balls-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.nine-ball {
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle at 30% 30%, #ff6ec7, #c44569);
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    animation: nineBallPop 0.5s ease-out;
+    border: 3px solid white;
+}
+
+@keyframes nineBallPop {
+    from {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+.nine-explanation-box {
+    background: linear-gradient(135deg, #f0f4ff 0%, #e8f4fd 100%);
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 25px;
+    border: 3px solid #667eea;
+}
+
+.nine-explanation-title {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    color: #667eea;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.nine-step {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 15px 0;
+    border-left: 5px solid #667eea;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.nine-step-title {
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    color: #4834d4;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.nine-step-text {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    color: #2d3436;
+    line-height: 1.6;
+}
+
+/* Interactive Tool */
+.nine-tool-box {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.nine-input-group {
+    margin: 25px 0;
+}
+
+.nine-input-label {
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    color: #2d3436;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.nine-input-field {
+    width: 100%;
+    max-width: 300px;
+    padding: 18px;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    border: 4px solid #667eea;
+    border-radius: 20px;
+    text-align: center;
+    font-weight: bold;
+    background: #f8f9fa;
+}
+
+.nine-input-field:focus {
+    outline: none;
+    border-color: #4834d4;
+    box-shadow: 0 0 20px rgba(72, 52, 212, 0.4);
+}
+
+.nine-radio-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.nine-radio-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.nine-radio-option input[type="radio"] {
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+}
+
+.nine-radio-option label {
+    font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+    color: #2d3436;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.nine-make-groups-btn {
+    background: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%);
+    color: white;
+    border: none;
+    padding: 20px 50px;
+    font-size: clamp(1.3rem, 2.8vw, 1.9rem);
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+    display: block;
+    margin: 25px auto;
+}
+
+.nine-make-groups-btn:hover:not(:disabled) {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(76, 175, 80, 0.6);
+}
+
+.nine-make-groups-btn:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+}
+
+.nine-output-area {
+    margin-top: 35px;
+    padding: 30px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e8f4fd 100%);
+    border-radius: 25px;
+    display: none;
+}
+
+.nine-output-area.active {
+    display: block;
+    animation: nineFadeIn 0.5s;
+}
+
+.nine-output-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+    color: #4834d4;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Quiz Section */
+.nine-quiz-container {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.nine-quiz-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    color: white;
+}
+
+.nine-quiz-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.nine-question-counter,
+.nine-score-display {
+    font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+    font-weight: bold;
+}
+
+.nine-hint-btn {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    color: #2d3436;
+    border: none;
+    padding: 14px 28px;
+    font-size: clamp(1rem, 2.2vw, 1.3rem);
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.nine-hint-btn:hover:not(:disabled) {
+    transform: scale(1.08);
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.5);
+}
+
+.nine-hint-btn:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.nine-quiz-question {
+    background: linear-gradient(135deg, #f0f4ff 0%, #e8f4fd 100%);
+    padding: 35px;
+    border-radius: 25px;
+    margin-bottom: 30px;
+    border: 4px solid #667eea;
+}
+
+.nine-quiz-question-text {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: #2d3436;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 35px;
+    line-height: 1.5;
+}
+
+.nine-quiz-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.nine-option-btn {
+    background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+    color: #2d3436;
+    border: 4px solid transparent;
+    padding: 25px;
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.nine-option-btn:hover:not(:disabled) {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+.nine-option-btn:disabled {
+    cursor: not-allowed;
+}
+
+.nine-option-btn.correct {
+    background: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%);
+    color: white;
+    border-color: #fff;
+    animation: ninePulse 0.7s;
+}
+
+.nine-option-btn.wrong {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: white;
+    border-color: #fff;
+    animation: nineShake 0.6s;
+}
+
+.nine-option-btn.hidden {
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+@keyframes ninePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes nineShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-12px); }
+    75% { transform: translateX(12px); }
+}
+
+.nine-explanation-area {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: 25px;
+    border: 3px solid #667eea;
+    display: none;
+}
+
+.nine-explanation-area.active {
+    display: block;
+    animation: nineFadeIn 0.5s;
+}
+
+/* Drag & Drop Game */
+.nine-drag-container {
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.nine-drag-setup {
+    margin-bottom: 30px;
+}
+
+.nine-drag-play-area {
+    display: none;
+}
+
+.nine-drag-play-area.active {
+    display: block;
+}
+
+.nine-circles-pool {
+    background: linear-gradient(135deg, #FFE5B4 0%, #FFD1DC 100%);
+    padding: 25px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    border: 4px dashed #ff6ec7;
+    min-height: 150px;
+}
+
+.nine-pool-title {
+    font-size: clamp(1.3rem, 2.8vw, 1.7rem);
+    color: #e84393;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.nine-circles-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.nine-draggable-circle {
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle at 30% 30%, #ff6ec7, #c44569);
+    border-radius: 50%;
+    cursor: grab;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border: 3px solid white;
+    transition: all 0.2s;
+}
+
+.nine-draggable-circle:active {
+    cursor: grabbing;
+    transform: scale(1.1);
+}
+
+.nine-boxes-area {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.nine-drop-box {
+    background: linear-gradient(135deg, #f0f4ff 0%, #e8f4fd 100%);
+    border: 4px dashed #667eea;
+    border-radius: 20px;
+    padding: 20px;
+    min-width: 150px;
+    min-height: 200px;
+    position: relative;
+}
+
+.nine-drop-box.dragover {
+    background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
+    border-color: #00b894;
+}
+
+.nine-box-label {
+    font-size: clamp(1.1rem, 2.3vw, 1.4rem);
+    color: #667eea;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.nine-check-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 18px 45px;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    display: block;
+    margin: 30px auto;
+}
+
+.nine-check-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Result Card */
+.nine-result-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10001;
+    animation: nineFadeIn 0.4s;
+}
+
+.nine-result-overlay.active {
+    display: flex;
+}
+
+.nine-result-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
+    border-radius: 40px;
+    padding: 55px;
+    max-width: 90%;
+    width: 650px;
+    text-align: center;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    animation: nineResultPop 0.7s ease-out;
+    border: 6px solid #667eea;
+    position: relative;
+}
+
+@keyframes nineResultPop {
+    from {
+        transform: scale(0) rotate(-200deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+.nine-result-title {
+    font-size: clamp(2.8rem, 6vw, 4rem);
+    color: #4834d4;
+    margin-bottom: 30px;
+    font-weight: bold;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.nine-stars-container {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.nine-star {
+    font-size: clamp(4rem, 8vw, 6rem);
+    color: #ddd;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+    transition: all 0.4s;
+}
+
+.nine-star.filled {
+    color: #ffd700;
+    animation: nineStarPop 0.6s ease-out;
+}
+
+@keyframes nineStarPop {
+    0% { transform: scale(0) rotate(0deg); }
+    50% { transform: scale(1.5) rotate(200deg); }
+    100% { transform: scale(1) rotate(360deg); }
+}
+
+.nine-result-stats {
+    margin: 35px 0;
+}
+
+.nine-stat-item {
+    background: linear-gradient(135deg, #f0f0f0, #e8e8e8);
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 25px;
+    font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+    font-weight: 700;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.nine-encouragement {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    color: #2d3436;
+    font-weight: bold;
+    margin: 30px 0;
+    padding: 25px;
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    border-radius: 25px;
+    line-height: 1.6;
+}
+
+.nine-play-again-btn {
+    background: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%);
+    color: white;
+    border: none;
+    padding: 20px 55px;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    border-radius: 35px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(76, 175, 80, 0.5);
+}
+
+.nine-play-again-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(76, 175, 80, 0.7);
+}
+
+/* Confetti */
+.nine-confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10002;
+    display: none;
+}
+
+.nine-confetti-container.active {
+    display: block;
+}
+
+.nine-confetti {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    animation: nineConfettiFall 3.5s linear forwards;
+}
+
+@keyframes nineConfettiFall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nine-container {
+        padding: 30px;
+        width: 98%;
+    }
+
+    .nine-visual-groups {
+        gap: 15px;
+    }
+
+    .nine-group-box {
+        min-width: 120px;
+        padding: 15px;
+    }
+
+    .nine-ball {
+        width: 35px;
+        height: 35px;
+    }
+
+    .nine-quiz-options {
+        grid-template-columns: 1fr;
+    }
+
+    .nine-result-card {
+        padding: 35px;
+        width: 95%;
+    }
+
+    .nine-draggable-circle {
+        width: 45px;
+        height: 45px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nine-container {
+        padding: 20px;
+    }
+
+    .nine-nav-tabs {
+        gap: 12px;
+    }
+
+    .nine-tab-btn {
+        padding: 14px 25px;
+    }
+
+    .nine-ball {
+        width: 30px;
+        height: 30px;
+    }
+
+    .nine-group-box {
+        min-width: 100px;
+    }
+}
+
+/* Custom Scrollbar */
+.nine-container::-webkit-scrollbar {
+    width: 12px;
+}
+
+.nine-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+}
+
+.nine-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+}
+
+.nine-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+.nine-next-question-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 18px 45px;
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 30px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    display: block;
+    margin: 30px auto 0 auto;
+}
+
+.nine-next-question-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
